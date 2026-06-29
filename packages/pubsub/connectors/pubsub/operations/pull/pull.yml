@@ -1,0 +1,18 @@
+kind: python_service
+id: common.connectors.pubsub.pull
+name: Pub/Sub — Pull
+description: Pull and ack up to N messages from a subscription.
+script: connectors/pubsub/operations/pull/pull.py
+input:
+  pubsub_alias: { type: string, required: true, description: Pub/Sub connector instance alias. }
+  subscription: { type: string, required: true, description: Subscription id (short name). }
+  max_messages: { type: integer, required: false, default: 10, description: Max messages. }
+output:
+  messages: { type: any }
+  count: { type: integer }
+ui:
+  mode: form
+  operation: pull
+  fields:
+    - { name: subscription, label: Subscription, type: text, required: true }
+    - { name: max_messages, label: Max messages, type: number, default: 10 }

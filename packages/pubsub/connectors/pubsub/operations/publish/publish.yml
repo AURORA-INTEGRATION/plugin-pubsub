@@ -1,0 +1,19 @@
+kind: python_service
+id: common.connectors.pubsub.publish
+name: Pub/Sub — Publish
+description: Publish a message to a topic.
+script: connectors/pubsub/operations/publish/publish.py
+input:
+  pubsub_alias: { type: string, required: true, description: Pub/Sub connector instance alias. }
+  topic: { type: string, required: true, description: Topic id (short name). }
+  data: { type: any, required: true, description: Message data (string/bytes/object). }
+  attributes: { type: object, required: false, description: String attributes. }
+output:
+  message_id: { type: string }
+ui:
+  mode: form
+  operation: publish
+  fields:
+    - { name: topic, label: Topic, type: text, required: true }
+    - { name: data, label: Data, type: code }
+    - { name: attributes, label: Attributes, type: keyvalue }

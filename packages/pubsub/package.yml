@@ -1,0 +1,6 @@
+name: pubsub
+version: 1.0.0
+description: Google Cloud Pub/Sub — publish and pull messages (service account).
+hidden: true
+dependencies:
+  - google-cloud-pubsub

@@ -1,0 +1,27 @@
+kind: connector
+id: common.connectors.pubsub
+type: pubsub
+name: Google Pub/Sub
+description: Google Cloud Pub/Sub — publish and pull messages (service account).
+icon: Radio
+fields:
+  project_id:
+    type: string
+    required: true
+    description: GCP project id.
+  service_account_json:
+    type: string
+    required: true
+    secret: true
+    multiline: true
+    description: Service account key JSON.
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/pubsub/client.py
+operations:
+  - common.connectors.pubsub.publish
+  - common.connectors.pubsub.pull
+ui:
+  color: "#4285f4"
+  group: Messaging
+  menu: Google Pub/Sub
